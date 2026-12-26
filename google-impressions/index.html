@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-bs="Koliko će puta Google prikazati članak?" data-en="How often will Google show an article?">Koliko će puta Google prikazati članak?</title>
+<script src="lang.js"></script>
+<meta name="description" content="Model mašinskog učenja koji predviđa koliko će se puta članak pojaviti u Google pretrazi za mjesec dana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1f24;--soft:#59616b;--line:#dfe3e8;--link:#1b4fc4}
+*{box-sizing:border-box;margin:0}
+html[lang=bs] [lang=en],html[lang=en] [lang=bs]{display:none}
+body{background:#fff;color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+header{border-bottom:1px solid var(--line);padding-top:26px}
+.row{display:flex;align-items:center;gap:20px}
+h1{flex:0 1 760px;min-width:0;min-height:58px;display:flex;align-items:center;gap:14px;font-weight:400;font-size:clamp(18px,1.8vw,21px);line-height:1.3;border:1px solid var(--line);border-radius:29px;padding:12px 24px;box-shadow:0 2px 8px rgba(27,31,36,.09)}
+h1 svg{flex:none;color:var(--link)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--link);vertical-align:-.18em;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#lang{all:unset;margin-left:auto;cursor:pointer;font-weight:500;line-height:44px;padding:0 4px}#lang:hover{color:var(--link)}
+.tabs{display:flex;gap:clamp(18px,3vw,34px);margin-top:14px;padding-left:24px}
+.tabs button{all:unset;cursor:pointer;font-weight:500;line-height:46px;color:var(--soft);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--link);border-color:var(--link)}
+:focus-visible,#lang:focus-visible,.tabs button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+.cols{display:grid;grid-template-columns:minmax(0,690px) minmax(280px,340px);justify-content:space-between;gap:56px;padding-top:22px;padding-bottom:72px}
+.main{padding-left:24px}
+.meta{color:var(--soft);font-size:15px}
+.big{font-weight:600;font-size:clamp(38px,5vw,60px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 10px;font-variant-numeric:tabular-nums}
+.bars{margin:26px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center}
+.bars div{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bars i{display:block;height:26px;min-width:4px;border-radius:0 4px 4px 0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+h2{font-weight:600;font-size:23px;line-height:1.25;letter-spacing:-.01em}
+.ask{margin-top:48px}.ask h2{margin-bottom:12px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;font-size:18px;font-weight:500;color:var(--ink)}
+summary::-webkit-details-marker{display:none}summary:hover{color:var(--link)}
+summary svg{flex:none;transition:transform .32s}details.on summary svg{transform:rotate(180deg)}
+.a{padding:0 0 20px;max-width:62ch;overflow:hidden}
+details{overflow-anchor:none}.a>*+*{margin-top:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+th,td{text-align:right;font-weight:400;padding:8px 0 8px 16px;border-bottom:1px solid var(--line)}
+thead th{color:var(--soft)}tbody th{text-align:left;padding-left:0}.us>*{font-weight:600}
+aside{align-self:start;border-left:1px solid var(--line);padding-left:32px;margin-top:8px}
+aside p{margin:10px 0 18px;color:var(--soft);font-size:16px}
+dl>div{padding:9px 0;font-size:16px}dt{display:inline;font-weight:600}dt::after{content:": "}dd{display:inline}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr);gap:44px}aside{border-left:0;border-top:1px solid var(--line);padding:26px 0 0;margin:0}}
+@media(max-width:640px){header{padding-top:14px}.row{flex-direction:column-reverse;align-items:stretch;gap:6px}#lang{align-self:flex-end}h1{flex:none;min-height:76px;padding:12px 18px}.tabs{padding-left:0;justify-content:space-between;gap:12px}.main{padding-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="row"><h1><svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><span id="query"></span><span class="caret" aria-hidden="true"></span></span></h1>
+  <button id="lang"><span lang="bs" aria-label="Switch to English">EN</span><span lang="en" aria-label="Prebaci na bosanski">BS</span></button></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Dužina članka / Article length"></div>
+</div></header>
+<div class="in cols">
+  <main class="main">
+    <p class="meta" id="meta"></p>
+    <section aria-live="polite"><p class="big" id="big"></p><p id="note"></p>
+      <div class="bars"><span><span lang="bs">Model je rekao</span><span lang="en">The model said</span></span><div><i id="bm" style="background:#2f6be0"></i><span id="vm"></span></div><span><span lang="bs">Stvarno je bilo</span><span lang="en">It really was</span></span><div><i id="br" style="background:#8b939d"></i><span id="vr"></span></div></div></section>
+    <section class="ask"><h2><span lang="bs">Pitanja o modelu</span><span lang="en">Questions about the model</span></h2>
+<details name="q" open><summary><span lang="bs">Šta je prikaz na Googleu?</span><span lang="en">What is a Google impression?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Svaki put kad se stranica pojavi nekome u rezultatima pretrage, to je jedan prikaz. Osoba ne mora kliknuti na nju.</p><p lang="en">Every time a page appears in someone’s search results, that is one impression. The person does not have to click it.</p></div></details>
+<details name="q"><summary><span lang="bs">Kako model zna koliko će ih biti?</span><span lang="en">How does the model know how many there will be?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Iz oko 128.000 stvarnih članaka je naučio kakvi obično dobiju mnogo prikaza, a kakvi malo. Za novi članak gleda koliko je dug i star, koju ključnu riječ cilja i koliko stranica ima sajt na kojem je. Onda kaže broj.</p><p lang="en">From about 128,000 real articles it learned which kinds usually get many impressions and which get few. For a new article it looks at its length and age, the keyword it targets and how many pages its website has. Then it gives a number.</p></div></details>
+<details name="q"><summary><span lang="bs">Koliko je tačan?</span><span lang="en">How accurate is it?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">U pola slučajeva stvarni broj je najviše 2,4 puta veći ili manji od prognoze. Ako kaže 400, to znači između oko 170 i 960. Prikazi idu od 1 do preko 600.000, a nagađanje prosjekom griješi oko 7 puta.</p><p lang="en">In half of the cases the real number is at most 2.4 times higher or lower than the prediction. If it says 400, that means between about 170 and 960. Impressions range from 1 to over 600,000, and guessing the average is off by about 7 times.</p><table><thead><tr><td></td><th scope="col"><span lang="bs">R²</span><span lang="en">R²</span></th><th scope="col"><span lang="bs">Tipična greška</span><span lang="en">Typical error</span></th></tr></thead><tbody><tr><th scope="row"><span lang="bs">Uvijek prosjek</span><span lang="en">Always the average</span></th><td><span lang="bs">0,00</span><span lang="en">0.00</span></td><td><span lang="bs">×7,1</span><span lang="en">×7.1</span></td></tr><tr><th scope="row"><span lang="bs">Ridge regresija</span><span lang="en">Ridge regression</span></th><td><span lang="bs">0,39</span><span lang="en">0.39</span></td><td><span lang="bs">×3,7</span><span lang="en">×3.7</span></td></tr><tr><th scope="row"><span lang="bs">Gradient Boosting</span><span lang="en">Gradient Boosting</span></th><td><span lang="bs">0,67</span><span lang="en">0.67</span></td><td><span lang="bs">×2,4</span><span lang="en">×2.4</span></td></tr><tr class=us><th scope="row"><span lang="bs">Random Forest (izabran)</span><span lang="en">Random Forest (chosen)</span></th><td><span lang="bs">0,67</span><span lang="en">0.67</span></td><td><span lang="bs">×2,4</span><span lang="en">×2.4</span></td></tr></tbody></table><p lang="bs">R² govori koliki dio razlika među člancima model objašnjava: 0 je ništa, a 1 sve.</p><p lang="en">R² says how much of the difference between articles the model explains: 0 is nothing and 1 is everything.</p></div></details>
+<details name="q"><summary><span lang="bs">Radi li na svakom sajtu?</span><span lang="en">Does it work for any website?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Ne. Dobro radi samo na sajtovima koje već poznaje. Kad se cijeli sajtovi sakriju tokom učenja, na njima je lošiji od običnog prosjeka.</p><p lang="en">No. It works well only on websites it already knows. When whole websites are hidden during training, it does worse on them than a simple average.</p><table><thead><tr><td></td><th scope="col"><span lang="bs">R²</span><span lang="en">R²</span></th></tr></thead><tbody><tr class=us><th scope="row"><span lang="bs">Novi članci na poznatim sajtovima</span><span lang="en">New articles on known websites</span></th><td><span lang="bs">0,67</span><span lang="en">0.67</span></td></tr><tr><th scope="row"><span lang="bs">Članci na potpuno novim sajtovima</span><span lang="en">Articles on completely new websites</span></th><td><span lang="bs">−0,19</span><span lang="en">−0.19</span></td></tr></tbody></table><p lang="bs">Najvažniji podatak mu je veličina sajta. Uglavnom je naučio kako koji sajt obično prolazi na Googleu, a ne opšta pravila.</p><p lang="en">Its most important input is the size of the website. It mostly learned how each website usually does on Google, not general rules.</p></div></details>
+<details name="q"><summary><span lang="bs">Zašto rezultat nije veći?</span><span lang="en">Why is the score not higher?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Mogao je izgledati veći, ali bi bio lažan. Neke kolone su izmjerene u istom mjesecu i već kriju odgovor, a u stvarnosti ih nemamo unaprijed. Zato su izbačene.</p><p lang="en">It could look higher, but it would be fake. Some columns were measured in the same month and already hide the answer, and in reality we do not have them in advance. That is why they were removed.</p><table><thead><tr><td></td><th scope="col"><span lang="bs">R²</span><span lang="en">R²</span></th></tr></thead><tbody><tr class=us><th scope="row"><span lang="bs">Samo ono što se zna unaprijed</span><span lang="en">Only what is known in advance</span></th><td><span lang="bs">0,67</span><span lang="en">0.67</span></td></tr><tr><th scope="row"><span lang="bs">Uz klikove iz istog mjeseca</span><span lang="en">With clicks from the same month</span></th><td><span lang="bs">0,80</span><span lang="en">0.80</span></td></tr><tr><th scope="row"><span lang="bs">Uz broj dana s podacima iz pretrage</span><span lang="en">With the number of days with search data</span></th><td><span lang="bs">0,90</span><span lang="en">0.90</span></td></tr><tr><th scope="row"><span lang="bs">Uz klikove, dane s prikazima i poziciju</span><span lang="en">With clicks, days with impressions and position</span></th><td><span lang="bs">0,95</span><span lang="en">0.95</span></td></tr></tbody></table></div></details>
+<details name="q"><summary><span lang="bs">Znači li to da trebam pisati duže članke?</span><span lang="en">Does this mean I should write longer articles?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Ne mora značiti. Kraći članci ovdje imaju manje prikaza, ali se razlikuju i po drugim stvarima, npr. po sajtu na kojem su. Model vidi vezu, a ne uzrok.</p><p lang="en">Not necessarily. Shorter articles here get fewer impressions, but they also differ in other ways, such as the website they are on. The model sees a link, not a cause.</p></div></details>
+<details name="q"><summary><span lang="bs">Kako je model provjeren?</span><span lang="en">How was the model tested?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Učio je na 80% stranica, a testiran je na 20% koje nije vidio. Od 19 ulaza je ostalo 14, izabranih na posebnom dijelu podataka za učenje, a R² se promijenio samo sa 0,672 na 0,670. Podjele 60/40, 70/30 i 90/10 dale su isti rezultat. Broj prikaza se predviđa na logaritamskoj skali, za mart 2026.</p><p lang="en">It learned from 80% of the pages and was tested on the 20% it had not seen. Of 19 inputs 14 remained, chosen on a separate part of the training data, and R² changed only from 0.672 to 0.670. Splits of 60/40, 70/30 and 90/10 gave the same result. Impressions are predicted on a log scale, for March 2026.</p></div></details>
+</section>
+  </main>
+  <aside><h2><span lang="bs">Model za Google prikaze</span><span lang="en">Google impressions model</span></h2><p lang="bs">Studentski projekat na anonimiziranim podacima firme FlyRank. Ovdje su samo zbirni rezultati, bez imena sajtova i ključnih riječi.</p><p lang="en">A student project on anonymised FlyRank data. Only aggregate results are shown, with no website names or keywords.</p><dl><div><dt><span lang="bs">Vrsta</span><span lang="en">Type</span></dt><dd><span lang="bs">Random Forest, 150 stabala</span><span lang="en">Random Forest, 150 trees</span></dd></div><div><dt><span lang="bs">Predviđa</span><span lang="en">Predicts</span></dt><dd><span lang="bs">Prikaze članka za mjesec dana</span><span lang="en">An article’s impressions in a month</span></dd></div><div><dt><span lang="bs">Podaci</span><span lang="en">Data</span></dt><dd><span lang="bs">160.370 stranica sa 44 sajta</span><span lang="en">160,370 pages from 44 websites</span></dd></div><div><dt><span lang="bs">Ulazi</span><span lang="en">Inputs</span></dt><dd><span lang="bs">14</span><span lang="en">14</span></dd></div><div><dt><span lang="bs">R² na testu</span><span lang="en">Test R²</span></dt><dd><span lang="bs">0,67</span><span lang="en">0.67</span></dd></div><div><dt><span lang="bs">Tipična greška</span><span lang="en">Typical error</span></dt><dd><span lang="bs">×2,4</span><span lang="en">×2.4</span></dd></div><div><dt><span lang="bs">Alati</span><span lang="en">Tools</span></dt><dd><span lang="bs">Python, pandas, scikit-learn</span><span lang="en">Python, pandas, scikit-learn</span></dd></div><div><dt><span lang="bs">Nastao</span><span lang="en">Made for</span></dt><dd><span lang="bs">Mašinsko učenje, FIT Mostar, 2026/27</span><span lang="en">Machine Learning course, FIT Mostar, 2026/27</span></dd></div><div><dt><span lang="bs">Izrada</span><span lang="en">Developed by</span></dt><dd><a href="https://ammarhopovac.com">Ammar Hopovac</a></dd></div></dl></aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+// Medians over test articles grouped by length. Groups only, no single article or website.
+const GROUPS = [
+  {model:5, real:7, n:3308, bs:['Kratak članak','koliko prikaza na Googleu dobije kratak članak','800 do 1.500 riječi'], en:['Short article','how many Google impressions does a short article get','800 to 1,500 words']},
+  {model:403, real:494, n:3729, bs:['Srednji članak','koliko prikaza na Googleu dobije članak srednje dužine','1.500 do 2.500 riječi'], en:['Medium article','how many Google impressions does a medium article get','1,500 to 2,500 words']},
+  {model:599, real:535, n:13197, bs:['Dug članak','koliko prikaza na Googleu dobije dug članak','više od 2.500 riječi'], en:['Long article','how many Google impressions does a long article get','more than 2,500 words']}];
+let picked = 2, timer;
+$('tabs').innerHTML = GROUPS.map(() => '<button></button>').join('');
+function type(q){
+  clearInterval(timer);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return $('query').textContent = q;
+  let old = $('query').textContent, i = 0;
+  while (i < q.length && q[i] === old[i]) i++;                    // keep the part that is the same, retype the rest
+  timer = setInterval(() => { $('query').textContent = q.slice(0, ++i); if (i >= q.length) clearInterval(timer); }, 28);
+}
+function render(animate){
+  const g = GROUPS[picked], bs = lang === 'bs', [, q, words] = g[lang], n = g.n.toLocaleString(bs ? 'de-DE' : 'en-US');
+  clearInterval(timer); animate ? type(q) : $('query').textContent = q;
+  $('meta').textContent = bs ? `Provjereno na ${n} članaka koje model nije vidio (${words})` : `Checked on ${n} articles the model had not seen (${words})`;
+  $('big').textContent = bs ? `${g.model} prikaza mjesečno` : `${g.model} impressions a month`;
+  $('note').textContent = bs ? 'Toliko model predviđa za tipičan članak ove dužine.' : 'That is what the model predicts for a typical article of this length.';
+  $('bm').style.width = `calc((100% - 60px) * ${g.model / 600})`; $('br').style.width = `calc((100% - 60px) * ${g.real / 600})`;
+  $('vm').textContent = g.model; $('vr').textContent = g.real;
+  [...$('tabs').children].forEach((b, i) => { b.textContent = GROUPS[i][lang][0]; b.setAttribute('aria-pressed', i === picked); b.onclick = () => { picked = i; render(true); }; });
+}
+// Questions open and close smoothly, one at a time. The clicked question stays where it was on the screen.
+const items = [...document.querySelectorAll('details')], running = new Map(), MS = 320;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function slide(d, open){
+  const a = d.querySelector('.a'), from = d.open ? a.offsetHeight : 0;            // also right when stopped half way
+  running.get(d)?.cancel();
+  d.open = true; d.classList.toggle('on', open);
+  const to = open ? a.offsetHeight : 0;
+  const move = a.animate([{height: from + 'px', paddingBottom: from ? '' : 0, opacity: from ? 1 : 0}, {height: to + 'px', paddingBottom: open ? '' : 0, opacity: open ? 1 : 0}].map(k => { if (k.paddingBottom === '') delete k.paddingBottom; return k; }),
+    {duration: calm.matches ? 0 : MS, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards'});
+  running.set(d, move);
+  move.onfinish = () => { if (!open) d.open = false; move.cancel(); running.delete(d); };
+}
+items.forEach(d => {
+  d.removeAttribute('name'); d.classList.toggle('on', d.open);
+  const q = d.querySelector('summary');
+  q.addEventListener('click', e => {
+    e.preventDefault();
+    const y = q.getBoundingClientRect().top, open = !d.classList.contains('on'), end = performance.now() + MS + 60;
+    items.forEach(o => { if (o !== d && o.classList.contains('on')) slide(o, false); });
+    slide(d, open);
+    const hold = () => { scrollBy({top: q.getBoundingClientRect().top - y, behavior: 'instant'}); if (performance.now() < end) requestAnimationFrame(hold); };
+    if (open) requestAnimationFrame(hold);
+  });
+});
+addEventListener('lang', () => render());
+render();
+</script>
+</body>
+</html>
