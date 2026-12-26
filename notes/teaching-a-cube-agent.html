@@ -28,7 +28,7 @@
 <img src="/projects/cube.webp" width="1200" height="900" alt="The 2×2×2 cube in the 3D view of the agent">
 <h2>Letting it play does not work</h2>
 <p>The method is called Q-learning. The agent tries moves and keeps a big table that says how good each move is in each position. When something leads to a reward, the numbers in the table go up.</p>
-<p>The trouble is the first reward. My model of the cube has about 88 million positions, and only a tiny part of them count as solved. An agent turning sides at random on a well-mixed cube almost never gets there, so it has nothing to learn from.</p>
+<p>The trouble is the first reward. My model of the cube has about 88 million positions, and only one of them counts as solved. An agent turning sides at random on a well-mixed cube almost never gets there, so it has nothing to learn from.</p>
 <h2>Start with one move</h2>
 <p>The solution was to teach it the way you would teach a person. First the cube is one move from solved. When the agent solves 80% of those, it gets two moves, then three, and so on. Each level builds on the one before. This is called curriculum learning, and without it nothing else mattered.</p>
 <h2>18 GB for a table</h2>
