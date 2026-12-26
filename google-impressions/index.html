@@ -102,7 +102,7 @@ function render(animate){
   $('vm').textContent = g.model; $('vr').textContent = g.real;
   [...$('tabs').children].forEach((b, i) => { b.textContent = GROUPS[i][lang][0]; b.setAttribute('aria-pressed', i === picked); b.onclick = () => { picked = i; render(true); }; });
 }
-// Questions open and close smoothly, one at a time. The clicked question stays where it was on the screen.
+// Questions open and close smoothly, one at a time. The page moves only as much as needed to show the whole answer.
 const items = [...document.querySelectorAll('details')], running = new Map(), MS = 320;
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 function slide(d, open){
@@ -114,16 +114,22 @@ function slide(d, open){
     {duration: calm.matches ? 0 : MS, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards'});
   running.set(d, move);
   move.onfinish = () => { if (!open) d.open = false; move.cancel(); running.delete(d); };
+  return to;
 }
 items.forEach(d => {
   d.removeAttribute('name'); d.classList.toggle('on', d.open);
   const q = d.querySelector('summary');
   q.addEventListener('click', e => {
     e.preventDefault();
-    const y = q.getBoundingClientRect().top, open = !d.classList.contains('on'), end = performance.now() + MS + 60;
+    const y = q.getBoundingClientRect().top, open = !d.classList.contains('on'), start = performance.now();
     items.forEach(o => { if (o !== d && o.classList.contains('on')) slide(o, false); });
-    slide(d, open);
-    const hold = () => { scrollBy({top: q.getBoundingClientRect().top - y, behavior: 'instant'}); if (performance.now() < end) requestAnimationFrame(hold); };
+    const answer = slide(d, open);
+    const goal = Math.max(16, Math.min(y, innerHeight - q.offsetHeight - answer - 24));      // where the question should end up
+    const hold = () => {
+      const t = calm.matches ? 1 : Math.min(1, (performance.now() - start) / MS), eased = 1 - (1 - t) ** 3;
+      scrollBy({top: q.getBoundingClientRect().top - (y + (goal - y) * eased), behavior: 'instant'});
+      if (performance.now() - start < MS + 80) requestAnimationFrame(hold);
+    };
     if (open) requestAnimationFrame(hold);
   });
 });
