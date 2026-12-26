@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching a program to solve a cube, one move at a time — Ammar Hopovac</title>
+<meta name="description" content="Rewards, 18 GB of memory and a bug that made my agent learn from wrong positions.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teaching a program to solve a cube, one move at a time">
+<meta property="og:description" content="Rewards, 18 GB of memory and a bug that made my agent learn from wrong positions.">
+<meta property="og:url" content="https://ammarhopovac.com/notes/teaching-a-cube-agent.html">
+<meta property="og:image" content="https://ammarhopovac.com/share.jpg">
+<link rel="canonical" href="https://ammarhopovac.com/notes/teaching-a-cube-agent.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<script data-goatcounter="https://h0pi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Ammar Hopovac</a><a href="/blog">Blog</a></header>
+<main>
+<p class="meta">26 December 2026 · 2 min read</p>
+<h1>Teaching a program to solve a cube, one move at a time</h1>
+<p>I wanted a program that learns to solve a 2×2×2 Rubik's cube without being told how. No formulas and no solving method, only a reward when the cube is solved.</p>
+<img src="/projects/cube.webp" width="1200" height="900" alt="The 2×2×2 cube in the 3D view of the agent">
+<h2>Letting it play does not work</h2>
+<p>The method is called Q-learning. The agent tries moves and keeps a big table that says how good each move is in each position. When something leads to a reward, the numbers in the table go up.</p>
+<p>The trouble is the first reward. My model of the cube has about 88 million positions, and only a tiny part of them count as solved. An agent turning sides at random on a well-mixed cube almost never gets there, so it has nothing to learn from.</p>
+<h2>Start with one move</h2>
+<p>The solution was to teach it the way you would teach a person. First the cube is one move from solved. When the agent solves 80% of those, it gets two moves, then three, and so on. Each level builds on the one before. This is called curriculum learning, and without it nothing else mattered.</p>
+<h2>18 GB for a table</h2>
+<p>My first table was a normal Python dictionary, and it grew to about 18 GB of memory. The numbers themselves are small, but Python adds a lot of overhead to every entry.</p>
+<p>So I gave every position its own number, calculated from where the corners are and how they are turned. With that number I could use a plain NumPy array instead of a dictionary. Normal training now stays under 1 GB, because memory is used only for the positions the agent has visited.</p>
+<h2>The bug that did not crash</h2>
+<p>If you turn one side of a cube four times, you must be back where you started. Mine was not. The corners moved to the right places, but their rotation was not carried along.</p>
+<p>Nothing crashed. The agent simply practised on a cube that cannot exist. Machine learning makes this kind of bug easy to miss, because a poor result looks like “it needs more training”. A tiny check, four turns and compare, says more than hours of training.</p>
+<h2>The result</h2>
+<p>After 800,000 to 900,000 practice rounds on a laptop it solves about 60% of cubes mixed with five moves. A normal search program solves this cube perfectly in seconds, so this is not the best way to solve it. It was a very good way to understand how learning from rewards works.</p>
+<footer><a href="https://github.com/h0pi/2x2x2-cube">Code on GitHub</a> · <a href="two-cubes.html">Read next: why the 3×3×3 is a different problem</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I made an AI assistant show its sources — Ammar Hopovac</title>
+<meta name="description" content="Finding the right passage, admitting “I don’t know”, and a link to the exact page.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I made an AI assistant show its sources">
+<meta property="og:description" content="Finding the right passage, admitting “I don’t know”, and a link to the exact page.">
+<meta property="og:url" content="https://ammarhopovac.com/notes/answers-with-sources.html">
+<meta property="og:image" content="https://ammarhopovac.com/share.jpg">
+<link rel="canonical" href="https://ammarhopovac.com/notes/answers-with-sources.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<script data-goatcounter="https://h0pi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Ammar Hopovac</a><a href="/blog">Blog</a></header>
+<main>
+<p class="meta">26 December 2026 · 2 min read</p>
+<h1>How I made an AI assistant show its sources</h1>
+<p>Ask a normal chatbot about your company's vacation policy and you get a confident answer. You just cannot tell whether it is true. I built Citra to fix that: it answers from a company's own documents, and every answer links to the passage it came from.</p>
+<img src="citra-citation.webp" width="1440" height="900" alt="Citra showing a PDF with the cited passage highlighted">
+<h2>First, find the right passage</h2>
+<p>The AI model never sees all the documents. Citra cuts them into short passages, finds the few that match the question and gives only those to the model. If the search is wrong, the answer will be wrong too.</p>
+<p>I use two searches, because each one fails in its own way:</p>
+<ul><li><strong>Search by meaning</strong> knows that “holiday” and “vacation” are close, but it blurs exact things such as product codes.</li><li><strong>Search by words</strong> finds the product code, but misses a question asked in other words.</li></ul>
+<p>Their scores cannot be compared, so I compare only the positions. A passage gets points for how high it is on each list, and one that both searches found usually ends up on top. The method is called Reciprocal Rank Fusion, and both searches run inside the same PostgreSQL database.</p>
+<h2>A small thing that mattered</h2>
+<p>Imagine a passage that says only “Up to 5 days carry over.” Five days of what? On its own it does not match “How many vacation days carry over?”. So before the search index is built, every passage gets its document title and heading in front: Employee Handbook, Vacation, Carry-over. Now it can be found.</p>
+<h2>Saying “I don't know”</h2>
+<p>If nothing in the documents is close enough to the question, the model gets no sources to guess from. Citra says the answer is not there and saves the question on a list of gaps. For the company that list is useful by itself, because it shows what customers ask and nobody has written down.</p>
+<h2>Making the citation real</h2>
+<p>A number in brackets is easy to fake, so Citra checks it. If the model cites a source it was never given, that number is ignored. Every passage remembers its page and its exact place in the text, so a click opens the PDF on the right page with the passage highlighted.</p>
+<h2>Does it work?</h2>
+<p>I wrote 40 questions for a made-up company, and the search found the right document for all 40. That measures the search, not the writing. To keep the public demo free, it quotes the best sentences instead of writing an answer with Claude, so its answers sound a bit stiff. The sources are the same.</p>
+<h2>What I took from it</h2>
+<p>Most of the work in an “AI” product was not the AI. It was cutting documents in the right places, searching well and being able to say no.</p>
+<footer><a href="https://citra-demo.germanywestcentral.cloudapp.azure.com">Try the live demo</a> · <a href="https://github.com/h0pi/Citra">Code on GitHub</a></footer>
+</main>
+</body>
+</html>

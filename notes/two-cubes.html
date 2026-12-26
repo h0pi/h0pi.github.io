@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small cube and a big cube are not the same problem — Ammar Hopovac</title>
+<meta name="description" content="A short version of my university paper on the Rubik’s cube as a test for AI.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A small cube and a big cube are not the same problem">
+<meta property="og:description" content="A short version of my university paper on the Rubik’s cube as a test for AI.">
+<meta property="og:url" content="https://ammarhopovac.com/notes/two-cubes.html">
+<meta property="og:image" content="https://ammarhopovac.com/share.jpg">
+<link rel="canonical" href="https://ammarhopovac.com/notes/two-cubes.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<script data-goatcounter="https://h0pi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Ammar Hopovac</a><a href="/blog">Blog</a></header>
+<main>
+<p class="meta">26 December 2026 · 2 min read</p>
+<h1>A small cube and a big cube are not the same problem</h1>
+<p>In May 2026 I wrote a paper for university called “Rubik's Cube as a Scalable AI Benchmark: Classical Search and Machine Learning on the 2×2×2 and 3×3×3”. It compares methods other people have published, so there is no new experiment in it. This is the short version.</p>
+<h2>Why a cube?</h2>
+<p>A good test for AI needs clear rules, one clear goal and a way to measure the result exactly. The cube has all three. You can count the moves, and we know the most any position needs. It also comes in sizes, so the same methods can be tried on a small and a large problem.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">2×2×2</th><th scope="col">3×3×3</th></tr></thead><tbody><tr><th scope="row">Possible positions</th><td>3,674,160</td><td>about 43 quintillion (4.3 × 10¹⁹)</td></tr><tr><th scope="row">Most moves ever needed, half turns count as one</th><td>11</td><td>20</td></tr><tr><th scope="row">Most moves ever needed, quarter turns only</th><td>14</td><td>26</td></tr><tr><th scope="row">Check every position?</th><td>Yes, in seconds</td><td>No</td></tr><tr><th scope="row">Keep a table of every move?</th><td>Yes</td><td>No</td></tr></tbody></table></div>
+<p>One extra layer makes the number of positions about twelve trillion times larger. That is why the big cube is not just a harder version of the small one. The methods themselves stop working.</p>
+<h2>Four ways to solve it</h2>
+<ul>
+<li><strong>Smart search (IDA*)</strong> always finds the shortest solution. It needs tables prepared for this exact puzzle, and the hardest 3×3×3 positions can take a long time.</li>
+<li><strong>Kociemba's algorithm</strong> solves a 3×3×3 almost instantly in a few more moves than the minimum. It is built on deep knowledge of the cube and works for nothing else.</li>
+<li><strong>A learned table (Q-learning)</strong> needs no knowledge of the cube, and you can read every number in it. It fits in memory only for the 2×2×2.</li>
+<li><strong>A neural network (DeepCubeA)</strong> learned to solve the 3×3×3 by itself and uses search to finish the job. It cannot promise the shortest solution, and nobody can simply read why it chose a move.</li>
+</ul>
+<h2>You always give something up</h2>
+<p>That is the main point of the paper. You can have the shortest solution, a method that knows nothing about the puzzle, or decisions a person can read. On the small cube you can get close to all of them. On the big cube none of these four methods gives you everything.</p>
+<p>This goes beyond puzzles. When a problem grows, the question is often not how to make the same method faster, but which of these things you can live without.</p>
+<h2>From paper to code</h2>
+<p>I also built the table version for the small cube myself. It was slower, messier and more interesting than the theory.</p>
+<h2>Sources</h2>
+<p>The main ones: <a href="https://www.cube20.org">God's Number is 20</a> (Rokicki and others, 2010), <a href="https://kociemba.org/cube.htm">Cube Explorer</a> (Kociemba) and <a href="https://www.nature.com/articles/s42256-019-0070-z">Solving the Rubik's Cube with deep reinforcement learning and search</a> (Agostinelli and others, 2019).</p>
+<footer><a href="teaching-a-cube-agent.html">Read next: how I built the 2×2×2 agent</a></footer>
+</main>
+</body>
+</html>

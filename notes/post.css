@@ -15,3 +15,13 @@ code { padding: .1em .35em; border-radius: 5px; background: rgba(255,255,255,.1)
 img { max-width: 100%; height: auto; }
 footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 :focus-visible { outline: 3px solid rgba(201,205,211,.6); outline-offset: 3px; border-radius: 4px; }
+main img { display: block; width: 100%; margin: 32px 0; border-radius: 14px; }
+strong { color: var(--ink); font-weight: 600; }
+ul { margin: 0 0 20px; padding-left: 1.2em; }
+li + li { margin-top: 10px; }
+.table { margin: 28px 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { padding: 11px 0 11px 18px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+th:first-child { padding-left: 0; text-align: left; }
+thead th { color: var(--muted); }
+tbody th, td { color: var(--ink); }

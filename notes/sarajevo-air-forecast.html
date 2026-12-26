@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Sarajevo&#x27;s smog is hard to predict — Ammar Hopovac</title>
+<meta name="description" content="What a valley does to a weather forecast, and how my model compares with the European one.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Sarajevo&#x27;s smog is hard to predict">
+<meta property="og:description" content="What a valley does to a weather forecast, and how my model compares with the European one.">
+<meta property="og:url" content="https://ammarhopovac.com/notes/sarajevo-air-forecast.html">
+<meta property="og:image" content="https://ammarhopovac.com/share.jpg">
+<link rel="canonical" href="https://ammarhopovac.com/notes/sarajevo-air-forecast.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<script data-goatcounter="https://h0pi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Ammar Hopovac</a><a href="/blog">Blog</a></header>
+<main>
+<p class="meta">26 December 2026 · 2 min read</p>
+<h1>Why Sarajevo&#x27;s smog is hard to predict</h1>
+<p>Every winter the air in Sarajevo gets bad enough to make the news. Most apps tell you how bad it is right now. I wanted to know how bad it will be tomorrow, so I built a model that forecasts it for the next three days.</p>
+<img src="/projects/sarajevo-air.webp" width="1440" height="900" alt="The Sarajevo Air page: a night photo of the city with the forecast for three days">
+<h2>The valley is the problem</h2>
+<p>Normally air gets colder as you go up. Warm air rises from the city and takes the smoke with it. In winter Sarajevo often gets the opposite: cold air lies at the bottom of the valley with warmer air above it, like a lid. This is called a temperature inversion. The smoke stays where people breathe.</p>
+<p>So the most useful question for a model is simple. Is it warmer on the mountain than in the city?</p>
+<h2>My first weather data could not see it</h2>
+<p>I started with a well-known weather dataset called ERA5. It divides the world into large squares, and in squares that big the city and the mountain almost blend together. The link between its inversion and winter pollution was weak, a correlation of 0.18.</p>
+<p>Then I switched to a finer model with 9 km squares. The same calculation gave 0.61. The idea had been right from the start, but the data was too coarse to show it. Without checking, I could have thrown away one of the best inputs I have.</p>
+<h2>What the model learns from</h2>
+<p>The pollution data comes from the monitor at the US Embassy in Sarajevo, which has measured fine particles (PM2.5) every hour since 2018. I removed error codes and isolated spikes, and counted a day only if at least 18 hours were measured. Together with the weather that gives about 2,600 days.</p>
+<p>The forecast is the average of two models, LightGBM and Random Forest, with a separate pair for each of the three days.</p>
+<h2>Did it work?</h2>
+<p>I tested it once, on days from October to March that the model had never seen. It got only the weather forecasts that were available at the time, not the weather that really happened. The numbers are the average error in µg/m³, so lower is better.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Today</th><th scope="col">Tomorrow</th><th scope="col">Day after</th></tr></thead><tbody><tr><th scope="row">My model</th><td>11.3</td><td>18.5</td><td>21.1</td></tr><tr><th scope="row">Same as yesterday</th><td>16.9</td><td>24.4</td><td>25.6</td></tr><tr><th scope="row">CAMS, the European model</th><td>22.8</td><td>22.6</td><td>22.7</td></tr></tbody></table></div>
+<p>For today it caught 25 of the 29 very polluted days, with 10 false alarms. For tomorrow it caught 29 of 30, but with 24 false alarms, so it still warns too often. The test also covers only about 200 days. I would rather say that here than let someone find it out later.</p>
+<h2>What I took from it</h2>
+<p>When an idea makes sense but the data says no, check whether the data can see it at all. And compare with something simple. “Same as yesterday” is a harder opponent than it sounds.</p>
+<footer><a href="/sarajevo-air/?lang=en">See today's forecast</a> · <a href="https://github.com/h0pi/sarajevo-air">Code on GitHub</a></footer>
+</main>
+</body>
+</html>

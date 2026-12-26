@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My model scored 0.95, and it was fake — Ammar Hopovac</title>
+<meta name="description" content="How a few columns gave away the answer, and why I kept the lower score.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My model scored 0.95, and it was fake">
+<meta property="og:description" content="How a few columns gave away the answer, and why I kept the lower score.">
+<meta property="og:url" content="https://ammarhopovac.com/notes/fake-score.html">
+<meta property="og:image" content="https://ammarhopovac.com/share.jpg">
+<link rel="canonical" href="https://ammarhopovac.com/notes/fake-score.html">
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="post.css">
+<script data-goatcounter="https://h0pi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">Ammar Hopovac</a><a href="/blog">Blog</a></header>
+<main>
+<p class="meta">26 December 2026 · 2 min read</p>
+<h1>My model scored 0.95, and it was fake</h1>
+<p>For my Machine Learning course I built a model that predicts how many times Google will show an article in a month. One version scored an R² of 0.95, where 1 is perfect. The version I kept scores 0.67. This is why.</p>
+<h2>The answer was hiding in the data</h2>
+<p>The data came from FlyRank: 160,370 pages from 44 websites, all measured in March 2026. The goal was to predict each page's impressions, meaning how often it appeared in search results.</p>
+<p>The same table also had clicks, the average position and the number of days with search data. They look like ordinary columns, but they were measured in the same month as the answer. A page cannot get clicks without being shown. If you know the clicks, you already know a lot about the impressions.</p>
+<div class="table"><table><thead><tr><th scope="col">What the model may use</th><th scope="col">R²</th></tr></thead><tbody><tr><th scope="row">Only what is known in advance</th><td>0.67</td></tr><tr><th scope="row">With clicks from the same month</th><td>0.80</td></tr><tr><th scope="row">With the number of days with search data</th><td>0.90</td></tr><tr><th scope="row">With clicks, days with impressions and position</th><td>0.95</td></tr></tbody></table></div>
+<p>This is called data leakage. The model looks excellent on paper and is useless in practice, because on the first day of the month nobody has those numbers yet.</p>
+<p>The test I use now is one question for every column: <strong>would I have this number at the moment I need the prediction?</strong> If not, it goes out.</p>
+<h2>The second surprise</h2>
+<p>With the leaks removed, 0.67 was an honest score, but only for one situation: new articles on websites the model already knew. So I tried something harder. I hid whole websites during training and tested on those.</p>
+<p>R² fell to −0.19. That is worse than always guessing the average.</p>
+<p>The model had mostly learned how each website usually does on Google, not general rules about what makes an article succeed. That is still useful for a company planning its next article on its own website. It is not a tool for any website, and the project page says so.</p>
+<h2>How good is 0.67?</h2>
+<p>In half of the cases the real number is at most 2.4 times higher or lower than the prediction. If the model says 400, that means between about 170 and 960. It sounds rough, but impressions range from 1 to over 600,000, and guessing the average is off by about 7 times.</p>
+<h2>What I took from it</h2>
+<p>A very good score is a reason to look closer, not to celebrate. And how you split the data decides which question you are really answering.</p>
+<footer><a href="/google-impressions/?lang=en">See the project page</a></footer>
+</main>
+</body>
+</html>
