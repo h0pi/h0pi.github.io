@@ -6,19 +6,23 @@
 <title data-bs="Koliko će puta Google prikazati članak?" data-en="How often will Google show an article?">Koliko će puta Google prikazati članak?</title>
 <script src="lang.js"></script>
 <meta name="description" content="Model mašinskog učenja koji predviđa koliko će se puta članak pojaviti u Google pretrazi za mjesec dana.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181a1e" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1b1f24;--soft:#59616b;--line:#dfe3e8;--link:#1b4fc4}
+:root{color-scheme:light dark;--bg:#fff;--field:#fff;--ink:#1b1f24;--soft:#59616b;--line:#dfe3e8;--link:#1b4fc4;--model:#2f6be0;--real:#8b939d}
+/* Dark when the browser is dark */
+@media(prefers-color-scheme:dark){:root{--bg:#181a1e;--field:#24272d;--ink:#e8eaed;--soft:#a5adb7;--line:#363b43;--link:#8fb4ff;--model:#5b8ff0;--real:#7d8590}}
 *{box-sizing:border-box;margin:0}
 html[lang=bs] [lang=en],html[lang=en] [lang=bs]{display:none}
-body{background:#fff;color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
 .in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 header{border-bottom:1px solid var(--line);padding-top:26px}
 .row{display:flex;align-items:center;gap:20px}
-h1{flex:0 1 760px;min-width:0;min-height:58px;display:flex;align-items:center;gap:14px;font-weight:400;font-size:clamp(18px,1.8vw,21px);line-height:1.3;border:1px solid var(--line);border-radius:29px;padding:12px 24px;box-shadow:0 2px 8px rgba(27,31,36,.09)}
+h1{flex:0 1 760px;min-width:0;min-height:58px;display:flex;align-items:center;gap:14px;font-weight:400;font-size:clamp(18px,1.8vw,21px);line-height:1.3;background:var(--field);border:1px solid var(--line);border-radius:29px;padding:12px 24px;box-shadow:0 2px 8px rgba(27,31,36,.09)}
 h1 svg{flex:none;color:var(--link)}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--link);vertical-align:-.18em;margin-left:2px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -63,7 +67,7 @@ dl>div{padding:9px 0;font-size:16px}dt{display:inline;font-weight:600}dt::after{
   <main class="main">
     <p class="meta" id="meta"></p>
     <section aria-live="polite"><p class="big" id="big"></p><p id="note"></p>
-      <div class="bars"><span><span lang="bs">Model je rekao</span><span lang="en">The model said</span></span><div><i id="bm" style="background:#2f6be0"></i><span id="vm"></span></div><span><span lang="bs">Stvarno je bilo</span><span lang="en">It really was</span></span><div><i id="br" style="background:#8b939d"></i><span id="vr"></span></div></div></section>
+      <div class="bars"><span><span lang="bs">Model je rekao</span><span lang="en">The model said</span></span><div><i id="bm" style="background:var(--model)"></i><span id="vm"></span></div><span><span lang="bs">Stvarno je bilo</span><span lang="en">It really was</span></span><div><i id="br" style="background:var(--real)"></i><span id="vr"></span></div></div></section>
     <section class="ask"><h2><span lang="bs">Pitanja o modelu</span><span lang="en">Questions about the model</span></h2>
 <details name="q" open><summary><span lang="bs">Šta je prikaz na Googleu?</span><span lang="en">What is a Google impression?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Svaki put kad se stranica pojavi nekome u rezultatima pretrage, to je jedan prikaz. Osoba ne mora kliknuti na nju.</p><p lang="en">Every time a page appears in someone’s search results, that is one impression. The person does not have to click it.</p></div></details>
 <details name="q"><summary><span lang="bs">Kako model zna koliko će ih biti?</span><span lang="en">How does the model know how many there will be?</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="a"><p lang="bs">Iz oko 128.000 stvarnih članaka je naučio kakvi obično dobiju mnogo prikaza, a kakvi malo. Za novi članak gleda koliko je dug i star, koju ključnu riječ cilja i koliko stranica ima sajt na kojem je. Onda kaže broj.</p><p lang="en">From about 128,000 real articles it learned which kinds usually get many impressions and which get few. For a new article it looks at its length and age, the keyword it targets and how many pages its website has. Then it gives a number.</p></div></details>
