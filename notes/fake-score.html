@@ -33,7 +33,7 @@
 <p>The test I use now is one question for every column: <strong>would I have this number at the moment I need the prediction?</strong> If not, it goes out.</p>
 <h2>The second surprise</h2>
 <p>With the leaks removed, 0.67 was an honest score, but only for one situation: new articles on websites the model already knew. So I tried something harder. I hid whole websites during training and tested on those.</p>
-<p>R² fell to −0.19. That is worse than always guessing the average.</p>
+<p>R² fell to −0.19. That is worse than always guessing the average. The model on the project page today, Gradient Boosting, does even worse on this test: −0.36.</p>
 <p>The model had mostly learned how each website usually does on Google, not general rules about what makes an article succeed. That is still useful for a company planning its next article on its own website. It is not a tool for any website, and the project page says so.</p>
 <h2>How good is 0.67?</h2>
 <p>In half of the cases the real number is at most 2.4 times higher or lower than the prediction. If the model says 400, that means between about 170 and 960. It sounds rough, but impressions range from 1 to over 600,000, and guessing the average is off by about 7 times.</p>
